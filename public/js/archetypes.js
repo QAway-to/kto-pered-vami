@@ -389,7 +389,9 @@ export const MOODS = Object.freeze({
 export const MOOD_KEYS = Object.freeze(Object.keys(MOODS));
 
 // Add an id once all five of its mood files exist; until then that character shows its main portrait in every mood.
-export const MOODS_READY = new Set(['dark-empath', 'grandiose-narcissist', 'vulnerable-narcissist', 'machiavellian', 'psychopath']);
+export const MOODS_READY = new Set([
+  'dark-empath', 'grandiose-narcissist', 'vulnerable-narcissist', 'machiavellian', 'psychopath', 'borderline', 'hsp',
+]);
 
 /** Portrait for a mood; falls back to the main portrait for an unknown mood or a character whose moods are not ready. */
 export const moodImage = (id, mood) => (MOODS[mood] && MOODS_READY.has(id) ? `/img/archetypes/moods/${id}-${mood}.webp` : archetypeImage(id));
